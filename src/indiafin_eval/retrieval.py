@@ -15,6 +15,7 @@ the investor-relations PDFs (see data/README.md). The harness never fetches them
 
 from __future__ import annotations
 
+import re
 from functools import lru_cache
 
 from .paths import data_path
@@ -34,7 +35,11 @@ def _load_filing(source_doc: str) -> str:
             f"Missing filing text: {fp}. Extract it from the IR PDF first "
             f"(see data/README.md)."
         )
-    return fp.read_text(encoding="utf-8", errors="ignore")
+    text = fp.read_text(encoding="utf-8", errors="ignore")
+    # Layout-preserving extraction pads table columns with runs of spaces -- good for
+    # reading, bad for chunking (a 1200-char window ends up ~70% blank). Collapse runs
+    # so each chunk carries real content. Newlines and page breaks are preserved.
+    return re.sub(r"[ \t]{2,}", " ", text)
 
 
 def no_context(_meta: dict) -> str:
