@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "indiafin-eval"
+version = "0.1.0"
+description = "An LLM evaluation benchmark for Indian company annual reports (NSE/BSE filings)."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+  "inspect-ai>=0.3.130",
+  "pyyaml>=6.0",
+  "numpy>=1.26",
+]
+
+[project.optional-dependencies]
+retrieval = ["sentence-transformers>=2.7.0"]
+dev = ["pytest>=8.0", "pymupdf>=1.24"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]

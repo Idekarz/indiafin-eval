@@ -1,0 +1,22 @@
+# The 5 companies in the benchmark. Fill this in as you download each filing from its
+# investor-relations page. `source_doc` must match the .txt stem in data/filings/ and the
+# `source_doc` field in your questions.
+#
+# Pick for coverage, not fame: a mix of sectors makes the unit-conversion and
+# consolidated-vs-standalone questions richer. Ensure each report has BOTH consolidated
+# and standalone statements.
+
+companies:
+  - name: "<Company 1>"
+    ticker: "<NSE symbol>"
+    fiscal_year: "FY24"
+    source_doc: "<COMPANY1-FY24>"          # -> data/filings/<COMPANY1-FY24>.txt
+    ir_pdf_url: "<paste the exact investor-relations PDF URL you downloaded from>"
+    tos_checked: false                       # set true once you've read that site's ToS
+  - name: "<Company 2>"
+    ticker: "<NSE symbol>"
+    fiscal_year: "FY24"
+    source_doc: "<COMPANY2-FY24>"
+    ir_pdf_url: "<...>"
+    tos_checked: false
+  # ...3 more

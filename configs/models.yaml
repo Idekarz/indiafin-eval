@@ -1,0 +1,30 @@
+# The 3 published configs. Each is a (model x retrieval) pair run over the SAME question
+# set with the SAME fixed system prompt. Record the exact model string + date you ran, so
+# the benchmark is reproducible. Fill model strings with what you actually have access to.
+#
+# Suggested design (keeps the two projects tied together):
+#   A  frontier + full document  -> long-context upper bound
+#   B  frontier + top-k chunks    -> realistic RAG condition
+#   C  the open 7-8B base model + top-k chunks -> Project 2's "before" baseline
+#
+# Config C's model MUST be the same base you fine-tune in Project 2, so the
+# before/after comparison is apples-to-apples through this harness.
+
+configs:
+  - id: A_frontier_fulldoc
+    task: indiafin_fulldoc
+    model: "<provider/model>"     # e.g. anthropic/claude-... or openai/gpt-...
+    retrieval: full_document
+  - id: B_frontier_topk
+    task: indiafin_topk
+    model: "<provider/model>"
+    retrieval: topk_chunks
+  - id: C_open7b_topk
+    task: indiafin_topk
+    model: "<hf/local or vllm/model — the base you will fine-tune>"
+    retrieval: topk_chunks
+
+run:
+  temperature: 0.0        # deterministic; record if a model ignores this
+  max_tokens: 512
+  epochs: 1

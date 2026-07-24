@@ -1,0 +1,20 @@
+# Never commit the filings themselves (PDFs or extracted text) — redistribution hygiene.
+data/filings/*
+!data/filings/SAMPLE-FY24.txt        # keep only the synthetic fixture
+*.pdf
+
+# Inspect logs and generated artifacts
+logs/
+*.eval
+taxonomy_audit.csv
+
+# Your real questions are yours to commit or not; uncomment to keep private:
+# data/questions/questions.jsonl
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+*.egg-info/
+.pytest_cache/

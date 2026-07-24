@@ -1,0 +1,7 @@
+// EXAMPLE FILE — fictional company "Sample Industries Ltd" only. Every value here is
+// invented test data for a synthetic filing (data/filings/SAMPLE-FY24.txt) so the
+// pipeline runs end-to-end. DO NOT put these in a report. Your real questions go in
+// questions.jsonl over real filings, and you verify every answer against the PDF page.
+{"id": "SAMPLE-FY24-Q01", "company": "Sample Industries Ltd", "fiscal_year": "FY24", "question": "What was Sample Industries' consolidated total revenue from operations in FY24, in crore?", "answer": "9450", "numeric": true, "base_unit": "crore", "statement_basis": "consolidated", "question_type": "direct_lookup", "source_doc": "SAMPLE-FY24", "source_page": 12, "split": "dev"}
+{"id": "SAMPLE-FY24-Q02", "company": "Sample Industries Ltd", "fiscal_year": "FY24", "question": "Sample Industries reported standalone profit after tax of 1,25,000 lakh in FY24. State this figure in crore.", "answer": "1250", "numeric": true, "base_unit": "crore", "statement_basis": "standalone", "question_type": "unit_conversion", "source_doc": "SAMPLE-FY24", "source_page": 14, "split": "dev"}
+{"id": "SAMPLE-FY24-Q03", "company": "Sample Industries Ltd", "fiscal_year": "FY24", "question": "Is the FY24 total revenue of 9,450 crore reported on a consolidated or standalone basis?", "answer": "consolidated", "numeric": false, "question_type": "consolidated_vs_standalone", "source_doc": "SAMPLE-FY24", "source_page": 12, "split": "heldout"}
