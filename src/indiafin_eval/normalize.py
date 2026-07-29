@@ -61,6 +61,20 @@ def _strip_grouping(num_text: str) -> float:
     return float(num_text.replace(",", ""))
 
 
+def _select_number(text: str):
+    """Pick the amount, not a distractor. Prefer a number next to a unit word
+    (crore/lakh/rupees); else take the LAST number, since answers end on their figure.
+    Avoids grabbing dates ("March 31") or note refs ("2.18") that precede the answer."""
+    for um in _UNIT_PATTERN.finditer(text):
+        ws = max(0, um.start() - 20)
+        window = text[ws:um.end() + 5]
+        matches = list(_NUMBER_PATTERN.finditer(window))
+        if matches:
+            return _NUMBER_PATTERN.search(text, ws + matches[-1].start())
+    matches = list(_NUMBER_PATTERN.finditer(text))
+    return matches[-1] if matches else None
+
+
 def parse_amount(
     text: str,
     base_unit: str = "crore",
@@ -77,7 +91,7 @@ def parse_amount(
     if base_unit not in _UNIT_TO_RUPEES:
         raise ValueError(f"Unsupported base_unit: {base_unit!r}")
 
-    num_match = _NUMBER_PATTERN.search(text)
+    num_match = _select_number(text)
     if not num_match:
         return None
 

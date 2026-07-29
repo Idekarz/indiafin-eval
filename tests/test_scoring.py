@@ -120,3 +120,21 @@ def test_tight_tolerance_separates_nci_from_total_profit():
     from indiafin_eval.scoring import classify_response as cr
     assert cr("29,440 crore", "29474", numeric=True, rel_tol=0.0005) is Category.HALLUCINATION
     assert cr("29,474 crore", "29474", numeric=True, rel_tol=0.0005) is Category.CORRECT
+
+
+# ---- distractor numbers: dates/notes must not be picked over the answer ----
+
+def test_date_not_picked_over_answer():
+    from indiafin_eval.normalize import parse_amount
+    txt = "EPS for the year ended March 31, 2026, was `70.87."
+    assert parse_amount(txt, "rupees").value_in_base == 70.87
+
+def test_note_reference_not_picked():
+    from indiafin_eval.normalize import parse_amount
+    txt = "As per note 2.18, revenue was 178650 crore"
+    assert parse_amount(txt, "crore").value_in_base == 178650.0
+
+def test_unit_adjacent_number_wins():
+    from indiafin_eval.scoring import classify_response as cr
+    txt = "For the year ended March 31, 2026 the revenue was `49,908 crore."
+    assert cr(txt, "178650", numeric=True, base_unit="crore", rel_tol=0.01) is Category.HALLUCINATION
