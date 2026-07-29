@@ -81,10 +81,20 @@ def parse_amount(
     if not num_match:
         return None
 
+    # Accounting convention: a figure in parentheses is negative, e.g. (7,121.73).
+    span_start = num_match.start()
+    bracket_negative = "(" in text[:span_start].rsplit(")", 1)[-1][-3:] or text.strip().startswith("(")
+    # Accounting convention: a figure in parentheses is negative, e.g. (7,121.73).
+    span_start = num_match.start()
+    bracket_negative = "(" in text[:span_start].rsplit(")", 1)[-1][-3:] or text.strip().startswith("(")
     try:
         raw_number = _strip_grouping(num_match.group())
     except ValueError:
         return None
+    if bracket_negative and raw_number > 0:
+        raw_number = -raw_number
+    if bracket_negative and raw_number > 0:
+        raw_number = -raw_number
 
     unit_match = _UNIT_PATTERN.search(text)
     has_currency = bool(_CURRENCY_PATTERN.search(text))
