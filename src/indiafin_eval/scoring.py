@@ -127,11 +127,11 @@ def _rate_of(category: Category):
     def compute(scores) -> Value:
         if not scores:
             return 0.0
-        hits = sum(
-            1
-            for s in scores
-            if (s.score.metadata or {}).get("category") == category.value
-        )
+        hits = 0
+        for s in scores:
+            sc = s.score if hasattr(s, "score") else s
+            if (sc.metadata or {}).get("category") == category.value:
+                hits += 1
         return hits / len(scores)
 
     return compute
